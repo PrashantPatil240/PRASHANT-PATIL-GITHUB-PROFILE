@@ -25,6 +25,25 @@
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#1E3A52" stroke-width="0.6" opacity="0.55"/>
     </pattern>
+    
+    <linearGradient id="shimmer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="0" spreadMethod="reflect">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.35" stop-color="#7DE3FF"/>
+      <stop offset="0.7" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;420 0" dur="3.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00D2FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#00D2FF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00D2FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur18" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur6" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1E3A52" stroke-width="0.6" opacity="0.55"/>
+      <animateTransform attributeName="patternTransform" type="translate" values="0 0;40 40" dur="8s" repeatCount="indefinite"/>
+    </pattern>
     <clipPath id="round"><rect width="1200" height="340" rx="22"/></clipPath>
     <style>
       .flow { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
@@ -38,6 +57,13 @@
       @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
       .blink { animation: blink 1.1s steps(1) infinite; }
       @keyframes blink { 50% { opacity: 0; } }
+      
+      .wave { animation: wave 2.2s ease-in-out infinite; }
+      @keyframes wave { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+      .fall { animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+      @keyframes fall { from { transform: translateY(-360px); } to { transform: translateY(360px); } }
+      .tw { animation: tw 3s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
       .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace; }
     </style>
@@ -45,7 +71,100 @@
 
   <g clip-path="url(#round)">
     <rect width="1200" height="340" fill="url(#bg)"/>
-    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#grid2)"/>
+    <!-- aurora ribbons -->
+    <path fill="#00D2FF" opacity="0.20" filter="url(#blur18)" d="M-50 220 C 200 120, 400 300, 650 200 S 1000 120, 1250 220 L1250 340 L-50 340 Z">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M-50 220 C 200 120, 400 300, 650 200 S 1000 120, 1250 220 L1250 340 L-50 340 Z;M-50 190 C 200 290, 450 130, 650 230 S 1000 300, 1250 180 L1250 340 L-50 340 Z;M-50 220 C 200 120, 400 300, 650 200 S 1000 120, 1250 220 L1250 340 L-50 340 Z"/>
+    </path>
+    <path fill="#A78BFA" opacity="0.18" filter="url(#blur18)" d="M-50 90 C 250 20, 500 170, 760 80 S 1050 40, 1250 100 L1250 0 L-50 0 Z">
+      <animate attributeName="d" dur="12s" repeatCount="indefinite" values="M-50 90 C 250 20, 500 170, 760 80 S 1050 40, 1250 100 L1250 0 L-50 0 Z;M-50 60 C 250 140, 500 30, 760 110 S 1050 150, 1250 60 L1250 0 L-50 0 Z;M-50 90 C 250 20, 500 170, 760 80 S 1050 40, 1250 100 L1250 0 L-50 0 Z"/>
+    </path>
+    <!-- data streams -->
+    <g opacity="0.9">
+      <text class="fall mono" x="22" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.16" style="animation-duration:9.4s;animation-delay:-7.8s"><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15">A</tspan><tspan x="22" dy="15">&lt;</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15">F</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">{</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">E</tspan><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15">B</tspan><tspan x="22" dy="15">B</tspan><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15">1</tspan><tspan x="22" dy="15">0</tspan><tspan x="22" dy="15" fill="#B8F3FF" fill-opacity="0.9">F</tspan></text>
+      <text class="fall mono" x="65" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.22" style="animation-duration:12.5s;animation-delay:-2.3s"><tspan x="65" dy="15">&lt;</tspan><tspan x="65" dy="15">&lt;</tspan><tspan x="65" dy="15">{</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">{</tspan><tspan x="65" dy="15">{</tspan><tspan x="65" dy="15">A</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">F</tspan><tspan x="65" dy="15">0</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">B</tspan><tspan x="65" dy="15">0</tspan><tspan x="65" dy="15">F</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15">{</tspan><tspan x="65" dy="15">1</tspan><tspan x="65" dy="15" fill="#B8F3FF" fill-opacity="0.9">F</tspan></text>
+      <text class="fall mono" x="110" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.25" style="animation-duration:8.0s;animation-delay:-1.4s"><tspan x="110" dy="15">1</tspan><tspan x="110" dy="15">1</tspan><tspan x="110" dy="15">F</tspan><tspan x="110" dy="15">/</tspan><tspan x="110" dy="15">0</tspan><tspan x="110" dy="15">{</tspan><tspan x="110" dy="15">1</tspan><tspan x="110" dy="15">}</tspan><tspan x="110" dy="15">0</tspan><tspan x="110" dy="15">D</tspan><tspan x="110" dy="15">></tspan><tspan x="110" dy="15">F</tspan><tspan x="110" dy="15">B</tspan><tspan x="110" dy="15">;</tspan><tspan x="110" dy="15">0</tspan><tspan x="110" dy="15">C</tspan><tspan x="110" dy="15">{</tspan><tspan x="110" dy="15">C</tspan><tspan x="110" dy="15">1</tspan><tspan x="110" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="152" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.22" style="animation-duration:13.7s;animation-delay:-1.1s"><tspan x="152" dy="15">{</tspan><tspan x="152" dy="15">1</tspan><tspan x="152" dy="15">E</tspan><tspan x="152" dy="15">D</tspan><tspan x="152" dy="15">0</tspan><tspan x="152" dy="15">=</tspan><tspan x="152" dy="15">C</tspan><tspan x="152" dy="15">1</tspan><tspan x="152" dy="15">}</tspan><tspan x="152" dy="15">0</tspan><tspan x="152" dy="15">1</tspan><tspan x="152" dy="15">E</tspan><tspan x="152" dy="15">B</tspan><tspan x="152" dy="15">1</tspan><tspan x="152" dy="15">;</tspan><tspan x="152" dy="15">0</tspan><tspan x="152" dy="15">0</tspan><tspan x="152" dy="15">D</tspan><tspan x="152" dy="15">B</tspan><tspan x="152" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="206" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.18" style="animation-duration:13.9s;animation-delay:-11.5s"><tspan x="206" dy="15">0</tspan><tspan x="206" dy="15">/</tspan><tspan x="206" dy="15">1</tspan><tspan x="206" dy="15">}</tspan><tspan x="206" dy="15">D</tspan><tspan x="206" dy="15">{</tspan><tspan x="206" dy="15">C</tspan><tspan x="206" dy="15">0</tspan><tspan x="206" dy="15">0</tspan><tspan x="206" dy="15">0</tspan><tspan x="206" dy="15">D</tspan><tspan x="206" dy="15">/</tspan><tspan x="206" dy="15">></tspan><tspan x="206" dy="15">0</tspan><tspan x="206" dy="15">1</tspan><tspan x="206" dy="15">=</tspan><tspan x="206" dy="15">/</tspan><tspan x="206" dy="15">1</tspan><tspan x="206" dy="15">&lt;</tspan><tspan x="206" dy="15" fill="#B8F3FF" fill-opacity="0.9">{</tspan></text>
+      <text class="fall mono" x="254" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.18" style="animation-duration:7.3s;animation-delay:-2.9s"><tspan x="254" dy="15">></tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">0</tspan><tspan x="254" dy="15">C</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">}</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">D</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">0</tspan><tspan x="254" dy="15">;</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">0</tspan><tspan x="254" dy="15">=</tspan><tspan x="254" dy="15">1</tspan><tspan x="254" dy="15">A</tspan><tspan x="254" dy="15">A</tspan><tspan x="254" dy="15">D</tspan><tspan x="254" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="292" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.20" style="animation-duration:8.1s;animation-delay:-0.0s"><tspan x="292" dy="15">B</tspan><tspan x="292" dy="15">F</tspan><tspan x="292" dy="15">0</tspan><tspan x="292" dy="15">/</tspan><tspan x="292" dy="15">B</tspan><tspan x="292" dy="15">1</tspan><tspan x="292" dy="15">></tspan><tspan x="292" dy="15">A</tspan><tspan x="292" dy="15">1</tspan><tspan x="292" dy="15">0</tspan><tspan x="292" dy="15">0</tspan><tspan x="292" dy="15">1</tspan><tspan x="292" dy="15">0</tspan><tspan x="292" dy="15">1</tspan><tspan x="292" dy="15">></tspan><tspan x="292" dy="15">1</tspan><tspan x="292" dy="15">0</tspan><tspan x="292" dy="15">D</tspan><tspan x="292" dy="15">{</tspan><tspan x="292" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="345" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.17" style="animation-duration:9.9s;animation-delay:-3.9s"><tspan x="345" dy="15">}</tspan><tspan x="345" dy="15">{</tspan><tspan x="345" dy="15">0</tspan><tspan x="345" dy="15">0</tspan><tspan x="345" dy="15">/</tspan><tspan x="345" dy="15">E</tspan><tspan x="345" dy="15">}</tspan><tspan x="345" dy="15">&lt;</tspan><tspan x="345" dy="15">></tspan><tspan x="345" dy="15">=</tspan><tspan x="345" dy="15">1</tspan><tspan x="345" dy="15">C</tspan><tspan x="345" dy="15">;</tspan><tspan x="345" dy="15">></tspan><tspan x="345" dy="15">F</tspan><tspan x="345" dy="15">A</tspan><tspan x="345" dy="15">A</tspan><tspan x="345" dy="15">A</tspan><tspan x="345" dy="15">A</tspan><tspan x="345" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="386" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.22" style="animation-duration:11.1s;animation-delay:-10.6s"><tspan x="386" dy="15">C</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">}</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">{</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">F</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">1</tspan><tspan x="386" dy="15">}</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">0</tspan><tspan x="386" dy="15">}</tspan><tspan x="386" dy="15">A</tspan><tspan x="386" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="441" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.16" style="animation-duration:13.6s;animation-delay:-7.2s"><tspan x="441" dy="15">1</tspan><tspan x="441" dy="15">1</tspan><tspan x="441" dy="15">D</tspan><tspan x="441" dy="15">C</tspan><tspan x="441" dy="15">D</tspan><tspan x="441" dy="15">D</tspan><tspan x="441" dy="15">1</tspan><tspan x="441" dy="15">0</tspan><tspan x="441" dy="15">0</tspan><tspan x="441" dy="15">1</tspan><tspan x="441" dy="15">=</tspan><tspan x="441" dy="15">0</tspan><tspan x="441" dy="15">=</tspan><tspan x="441" dy="15">0</tspan><tspan x="441" dy="15">D</tspan><tspan x="441" dy="15">/</tspan><tspan x="441" dy="15">1</tspan><tspan x="441" dy="15">E</tspan><tspan x="441" dy="15">0</tspan><tspan x="441" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="472" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.25" style="animation-duration:10.9s;animation-delay:-8.6s"><tspan x="472" dy="15">;</tspan><tspan x="472" dy="15">E</tspan><tspan x="472" dy="15">1</tspan><tspan x="472" dy="15">&lt;</tspan><tspan x="472" dy="15">0</tspan><tspan x="472" dy="15">/</tspan><tspan x="472" dy="15">0</tspan><tspan x="472" dy="15">E</tspan><tspan x="472" dy="15">1</tspan><tspan x="472" dy="15">1</tspan><tspan x="472" dy="15">1</tspan><tspan x="472" dy="15">;</tspan><tspan x="472" dy="15">1</tspan><tspan x="472" dy="15">F</tspan><tspan x="472" dy="15">F</tspan><tspan x="472" dy="15">;</tspan><tspan x="472" dy="15">E</tspan><tspan x="472" dy="15">0</tspan><tspan x="472" dy="15">&lt;</tspan><tspan x="472" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="524" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.19" style="animation-duration:13.9s;animation-delay:-13.3s"><tspan x="524" dy="15">1</tspan><tspan x="524" dy="15">A</tspan><tspan x="524" dy="15">=</tspan><tspan x="524" dy="15">1</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">E</tspan><tspan x="524" dy="15">D</tspan><tspan x="524" dy="15">1</tspan><tspan x="524" dy="15">=</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">D</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">0</tspan><tspan x="524" dy="15">/</tspan><tspan x="524" dy="15">}</tspan><tspan x="524" dy="15">1</tspan><tspan x="524" dy="15">C</tspan><tspan x="524" dy="15" fill="#B8F3FF" fill-opacity="0.9">=</tspan></text>
+      <text class="fall mono" x="571" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.20" style="animation-duration:7.6s;animation-delay:-6.8s"><tspan x="571" dy="15">1</tspan><tspan x="571" dy="15">1</tspan><tspan x="571" dy="15">D</tspan><tspan x="571" dy="15">0</tspan><tspan x="571" dy="15">0</tspan><tspan x="571" dy="15">0</tspan><tspan x="571" dy="15">D</tspan><tspan x="571" dy="15">}</tspan><tspan x="571" dy="15">}</tspan><tspan x="571" dy="15">0</tspan><tspan x="571" dy="15">D</tspan><tspan x="571" dy="15">&lt;</tspan><tspan x="571" dy="15">1</tspan><tspan x="571" dy="15">&lt;</tspan><tspan x="571" dy="15">0</tspan><tspan x="571" dy="15">></tspan><tspan x="571" dy="15">1</tspan><tspan x="571" dy="15">A</tspan><tspan x="571" dy="15">/</tspan><tspan x="571" dy="15" fill="#B8F3FF" fill-opacity="0.9">;</tspan></text>
+      <text class="fall mono" x="620" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.22" style="animation-duration:11.3s;animation-delay:-3.9s"><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">=</tspan><tspan x="620" dy="15">A</tspan><tspan x="620" dy="15">C</tspan><tspan x="620" dy="15">A</tspan><tspan x="620" dy="15">=</tspan><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">=</tspan><tspan x="620" dy="15">1</tspan><tspan x="620" dy="15">1</tspan><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">{</tspan><tspan x="620" dy="15">C</tspan><tspan x="620" dy="15">&lt;</tspan><tspan x="620" dy="15">0</tspan><tspan x="620" dy="15">}</tspan><tspan x="620" dy="15">}</tspan><tspan x="620" dy="15" fill="#B8F3FF" fill-opacity="0.9">D</tspan></text>
+      <text class="fall mono" x="660" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.16" style="animation-duration:8.1s;animation-delay:-3.4s"><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">=</tspan><tspan x="660" dy="15">&lt;</tspan><tspan x="660" dy="15">1</tspan><tspan x="660" dy="15">E</tspan><tspan x="660" dy="15">=</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">B</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">0</tspan><tspan x="660" dy="15">1</tspan><tspan x="660" dy="15">E</tspan><tspan x="660" dy="15">1</tspan><tspan x="660" dy="15">;</tspan><tspan x="660" dy="15">{</tspan><tspan x="660" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="713" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.16" style="animation-duration:7.1s;animation-delay:-4.4s"><tspan x="713" dy="15">C</tspan><tspan x="713" dy="15">></tspan><tspan x="713" dy="15">{</tspan><tspan x="713" dy="15">E</tspan><tspan x="713" dy="15">B</tspan><tspan x="713" dy="15">E</tspan><tspan x="713" dy="15">0</tspan><tspan x="713" dy="15">F</tspan><tspan x="713" dy="15">0</tspan><tspan x="713" dy="15">E</tspan><tspan x="713" dy="15">E</tspan><tspan x="713" dy="15">0</tspan><tspan x="713" dy="15">C</tspan><tspan x="713" dy="15">;</tspan><tspan x="713" dy="15">1</tspan><tspan x="713" dy="15">}</tspan><tspan x="713" dy="15">0</tspan><tspan x="713" dy="15">;</tspan><tspan x="713" dy="15">0</tspan><tspan x="713" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="749" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.20" style="animation-duration:12.1s;animation-delay:-11.0s"><tspan x="749" dy="15">0</tspan><tspan x="749" dy="15">></tspan><tspan x="749" dy="15">E</tspan><tspan x="749" dy="15">E</tspan><tspan x="749" dy="15">F</tspan><tspan x="749" dy="15">D</tspan><tspan x="749" dy="15">;</tspan><tspan x="749" dy="15">1</tspan><tspan x="749" dy="15">F</tspan><tspan x="749" dy="15">1</tspan><tspan x="749" dy="15">1</tspan><tspan x="749" dy="15">0</tspan><tspan x="749" dy="15">0</tspan><tspan x="749" dy="15">1</tspan><tspan x="749" dy="15">;</tspan><tspan x="749" dy="15">1</tspan><tspan x="749" dy="15">E</tspan><tspan x="749" dy="15">C</tspan><tspan x="749" dy="15">F</tspan><tspan x="749" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="810" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.23" style="animation-duration:9.1s;animation-delay:-2.9s"><tspan x="810" dy="15">}</tspan><tspan x="810" dy="15">E</tspan><tspan x="810" dy="15">0</tspan><tspan x="810" dy="15">/</tspan><tspan x="810" dy="15">0</tspan><tspan x="810" dy="15">C</tspan><tspan x="810" dy="15">E</tspan><tspan x="810" dy="15">F</tspan><tspan x="810" dy="15">D</tspan><tspan x="810" dy="15">E</tspan><tspan x="810" dy="15">1</tspan><tspan x="810" dy="15">/</tspan><tspan x="810" dy="15">E</tspan><tspan x="810" dy="15">0</tspan><tspan x="810" dy="15">F</tspan><tspan x="810" dy="15">0</tspan><tspan x="810" dy="15">C</tspan><tspan x="810" dy="15">0</tspan><tspan x="810" dy="15">B</tspan><tspan x="810" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="853" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.17" style="animation-duration:7.3s;animation-delay:-4.9s"><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">></tspan><tspan x="853" dy="15">1</tspan><tspan x="853" dy="15">1</tspan><tspan x="853" dy="15">;</tspan><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">/</tspan><tspan x="853" dy="15">&lt;</tspan><tspan x="853" dy="15">></tspan><tspan x="853" dy="15">1</tspan><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">0</tspan><tspan x="853" dy="15">C</tspan><tspan x="853" dy="15">1</tspan><tspan x="853" dy="15">=</tspan><tspan x="853" dy="15">1</tspan><tspan x="853" dy="15">A</tspan><tspan x="853" dy="15" fill="#B8F3FF" fill-opacity="0.9">D</tspan></text>
+      <text class="fall mono" x="899" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.15" style="animation-duration:11.0s;animation-delay:-5.6s"><tspan x="899" dy="15">E</tspan><tspan x="899" dy="15">A</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">B</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">1</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">=</tspan><tspan x="899" dy="15">1</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">F</tspan><tspan x="899" dy="15">C</tspan><tspan x="899" dy="15">C</tspan><tspan x="899" dy="15">/</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15">A</tspan><tspan x="899" dy="15">0</tspan><tspan x="899" dy="15" fill="#B8F3FF" fill-opacity="0.9">E</tspan></text>
+      <text class="fall mono" x="939" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.25" style="animation-duration:8.6s;animation-delay:-2.4s"><tspan x="939" dy="15">1</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">1</tspan><tspan x="939" dy="15">;</tspan><tspan x="939" dy="15">1</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">;</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">B</tspan><tspan x="939" dy="15">></tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">A</tspan><tspan x="939" dy="15">0</tspan><tspan x="939" dy="15">F</tspan><tspan x="939" dy="15">E</tspan><tspan x="939" dy="15">{</tspan><tspan x="939" dy="15">D</tspan><tspan x="939" dy="15" fill="#B8F3FF" fill-opacity="0.9">/</tspan></text>
+      <text class="fall mono" x="983" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.17" style="animation-duration:7.0s;animation-delay:-3.7s"><tspan x="983" dy="15">B</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">&lt;</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">}</tspan><tspan x="983" dy="15">1</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">1</tspan><tspan x="983" dy="15">C</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15">F</tspan><tspan x="983" dy="15">B</tspan><tspan x="983" dy="15">0</tspan><tspan x="983" dy="15" fill="#B8F3FF" fill-opacity="0.9">}</tspan></text>
+      <text class="fall mono" x="1027" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.21" style="animation-duration:6.3s;animation-delay:-0.1s"><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">0</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">0</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">&lt;</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">E</tspan><tspan x="1027" dy="15">;</tspan><tspan x="1027" dy="15">0</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">C</tspan><tspan x="1027" dy="15">E</tspan><tspan x="1027" dy="15">></tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">0</tspan><tspan x="1027" dy="15">1</tspan><tspan x="1027" dy="15">0</tspan><tspan x="1027" dy="15" fill="#B8F3FF" fill-opacity="0.9">0</tspan></text>
+      <text class="fall mono" x="1076" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.28" style="animation-duration:11.8s;animation-delay:-1.7s"><tspan x="1076" dy="15">E</tspan><tspan x="1076" dy="15">D</tspan><tspan x="1076" dy="15">1</tspan><tspan x="1076" dy="15">C</tspan><tspan x="1076" dy="15">1</tspan><tspan x="1076" dy="15">></tspan><tspan x="1076" dy="15">&lt;</tspan><tspan x="1076" dy="15">B</tspan><tspan x="1076" dy="15">></tspan><tspan x="1076" dy="15">D</tspan><tspan x="1076" dy="15">F</tspan><tspan x="1076" dy="15">A</tspan><tspan x="1076" dy="15">E</tspan><tspan x="1076" dy="15">1</tspan><tspan x="1076" dy="15">/</tspan><tspan x="1076" dy="15">0</tspan><tspan x="1076" dy="15">1</tspan><tspan x="1076" dy="15">0</tspan><tspan x="1076" dy="15">0</tspan><tspan x="1076" dy="15" fill="#B8F3FF" fill-opacity="0.9">/</tspan></text>
+      <text class="fall mono" x="1117" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.20" style="animation-duration:9.7s;animation-delay:-1.5s"><tspan x="1117" dy="15">0</tspan><tspan x="1117" dy="15">0</tspan><tspan x="1117" dy="15">0</tspan><tspan x="1117" dy="15">&lt;</tspan><tspan x="1117" dy="15">=</tspan><tspan x="1117" dy="15">0</tspan><tspan x="1117" dy="15">B</tspan><tspan x="1117" dy="15">1</tspan><tspan x="1117" dy="15">1</tspan><tspan x="1117" dy="15">0</tspan><tspan x="1117" dy="15">></tspan><tspan x="1117" dy="15">A</tspan><tspan x="1117" dy="15">E</tspan><tspan x="1117" dy="15">></tspan><tspan x="1117" dy="15">1</tspan><tspan x="1117" dy="15">}</tspan><tspan x="1117" dy="15">1</tspan><tspan x="1117" dy="15">/</tspan><tspan x="1117" dy="15">1</tspan><tspan x="1117" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+      <text class="fall mono" x="1170" y="0" font-size="13" fill="#00D2FF" fill-opacity="0.18" style="animation-duration:10.0s;animation-delay:-0.0s"><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">F</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">1</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">A</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">D</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15">E</tspan><tspan x="1170" dy="15">&lt;</tspan><tspan x="1170" dy="15">0</tspan><tspan x="1170" dy="15" fill="#B8F3FF" fill-opacity="0.9">1</tspan></text>
+    </g>
+    <!-- twinkling particles -->
+    <g>
+      <circle class="tw" cx="193" cy="81" r="1.8" fill="#C4B5FD" style="animation-duration:3.8s;animation-delay:-2.0s"/>
+      <circle class="tw" cx="633" cy="330" r="1" fill="#7DE3FF" style="animation-duration:2.3s;animation-delay:-4.8s"/>
+      <circle class="tw" cx="807" cy="174" r="1.8" fill="#FFFFFF" style="animation-duration:2.4s;animation-delay:-3.6s"/>
+      <circle class="tw" cx="306" cy="30" r="1.8" fill="#7DE3FF" style="animation-duration:4.2s;animation-delay:-4.1s"/>
+      <circle class="tw" cx="1082" cy="266" r="1" fill="#FFFFFF" style="animation-duration:4.5s;animation-delay:-2.9s"/>
+      <circle class="tw" cx="480" cy="51" r="1" fill="#7DE3FF" style="animation-duration:2.1s;animation-delay:-3.2s"/>
+      <circle class="tw" cx="781" cy="239" r="1" fill="#FFFFFF" style="animation-duration:3.9s;animation-delay:-3.1s"/>
+      <circle class="tw" cx="510" cy="258" r="1.4" fill="#FFFFFF" style="animation-duration:2.0s;animation-delay:-4.0s"/>
+      <circle class="tw" cx="1040" cy="282" r="1" fill="#FFFFFF" style="animation-duration:4.0s;animation-delay:-0.3s"/>
+      <circle class="tw" cx="980" cy="137" r="1" fill="#7DE3FF" style="animation-duration:4.5s;animation-delay:-1.2s"/>
+      <circle class="tw" cx="482" cy="243" r="1.8" fill="#FFFFFF" style="animation-duration:4.5s;animation-delay:-0.4s"/>
+      <circle class="tw" cx="598" cy="31" r="1" fill="#C4B5FD" style="animation-duration:2.2s;animation-delay:-0.7s"/>
+      <circle class="tw" cx="633" cy="326" r="1" fill="#C4B5FD" style="animation-duration:2.0s;animation-delay:-0.3s"/>
+      <circle class="tw" cx="213" cy="119" r="1.8" fill="#C4B5FD" style="animation-duration:2.9s;animation-delay:-2.6s"/>
+      <circle class="tw" cx="964" cy="246" r="1" fill="#C4B5FD" style="animation-duration:5.0s;animation-delay:-2.7s"/>
+      <circle class="tw" cx="185" cy="250" r="1" fill="#FFFFFF" style="animation-duration:2.9s;animation-delay:-0.4s"/>
+      <circle class="tw" cx="930" cy="145" r="1.8" fill="#7DE3FF" style="animation-duration:2.6s;animation-delay:-4.7s"/>
+      <circle class="tw" cx="162" cy="305" r="1" fill="#C4B5FD" style="animation-duration:2.4s;animation-delay:-2.6s"/>
+      <circle class="tw" cx="281" cy="316" r="1.4" fill="#7DE3FF" style="animation-duration:4.7s;animation-delay:-3.5s"/>
+      <circle class="tw" cx="1029" cy="256" r="1.8" fill="#C4B5FD" style="animation-duration:2.1s;animation-delay:-0.0s"/>
+      <circle class="tw" cx="933" cy="215" r="1.4" fill="#C4B5FD" style="animation-duration:4.2s;animation-delay:-2.1s"/>
+      <circle class="tw" cx="657" cy="69" r="1.4" fill="#C4B5FD" style="animation-duration:2.0s;animation-delay:-3.8s"/>
+      <circle class="tw" cx="255" cy="108" r="1" fill="#C4B5FD" style="animation-duration:4.7s;animation-delay:-1.4s"/>
+      <circle class="tw" cx="143" cy="209" r="1.8" fill="#C4B5FD" style="animation-duration:5.0s;animation-delay:-2.9s"/>
+      <circle class="tw" cx="886" cy="148" r="1" fill="#FFFFFF" style="animation-duration:2.8s;animation-delay:-0.3s"/>
+      <circle class="tw" cx="594" cy="84" r="1" fill="#C4B5FD" style="animation-duration:4.9s;animation-delay:-2.2s"/>
+      <circle class="tw" cx="398" cy="199" r="1.8" fill="#FFFFFF" style="animation-duration:4.7s;animation-delay:-4.1s"/>
+      <circle class="tw" cx="829" cy="291" r="1" fill="#FFFFFF" style="animation-duration:4.2s;animation-delay:-0.2s"/>
+      <circle class="tw" cx="851" cy="238" r="1" fill="#7DE3FF" style="animation-duration:3.9s;animation-delay:-1.4s"/>
+      <circle class="tw" cx="1136" cy="73" r="1" fill="#C4B5FD" style="animation-duration:3.4s;animation-delay:-1.7s"/>
+      <circle class="tw" cx="533" cy="141" r="1.8" fill="#FFFFFF" style="animation-duration:4.0s;animation-delay:-1.5s"/>
+      <circle class="tw" cx="817" cy="69" r="1" fill="#FFFFFF" style="animation-duration:3.9s;animation-delay:-0.4s"/>
+      <circle class="tw" cx="1028" cy="289" r="1" fill="#C4B5FD" style="animation-duration:3.4s;animation-delay:-1.7s"/>
+      <circle class="tw" cx="885" cy="79" r="1" fill="#FFFFFF" style="animation-duration:2.7s;animation-delay:-0.9s"/>
+      <circle class="tw" cx="196" cy="171" r="1" fill="#7DE3FF" style="animation-duration:3.1s;animation-delay:-4.0s"/>
+      <circle class="tw" cx="51" cy="219" r="1.8" fill="#C4B5FD" style="animation-duration:3.2s;animation-delay:-2.6s"/>
+      <circle class="tw" cx="563" cy="181" r="1" fill="#C4B5FD" style="animation-duration:3.5s;animation-delay:-2.9s"/>
+      <circle class="tw" cx="267" cy="265" r="1" fill="#C4B5FD" style="animation-duration:2.3s;animation-delay:-4.5s"/>
+      <circle class="tw" cx="828" cy="236" r="1.8" fill="#7DE3FF" style="animation-duration:4.9s;animation-delay:-4.2s"/>
+      <circle class="tw" cx="270" cy="24" r="1.8" fill="#C4B5FD" style="animation-duration:4.1s;animation-delay:-4.5s"/>
+      <circle class="tw" cx="1013" cy="8" r="1" fill="#FFFFFF" style="animation-duration:3.2s;animation-delay:-4.6s"/>
+      <circle class="tw" cx="968" cy="237" r="1" fill="#7DE3FF" style="animation-duration:4.3s;animation-delay:-1.1s"/>
+      <circle class="tw" cx="1079" cy="63" r="1.8" fill="#7DE3FF" style="animation-duration:2.3s;animation-delay:-3.9s"/>
+      <circle class="tw" cx="267" cy="127" r="1" fill="#7DE3FF" style="animation-duration:3.9s;animation-delay:-1.5s"/>
+      <circle class="tw" cx="525" cy="278" r="1.8" fill="#7DE3FF" style="animation-duration:4.1s;animation-delay:-0.6s"/>
+      <circle class="tw" cx="625" cy="276" r="1" fill="#FFFFFF" style="animation-duration:3.2s;animation-delay:-1.1s"/>
+    </g>
+    <!-- drifting nodes -->
+    <circle r="3" fill="#00D2FF"><animateMotion dur="14s" repeatCount="indefinite" path="M0 300 C 300 200, 500 330, 760 250 S 1100 150, 1210 200"/></circle>
+    <circle r="3" fill="#A78BFA"><animateMotion dur="18s" repeatCount="indefinite" path="M1210 60 C 900 140, 600 20, 300 90 S 60 40, -10 70"/></circle>
+    <circle r="2.4" fill="#34D399"><animateMotion dur="11s" repeatCount="indefinite" path="M-10 170 C 200 250, 420 90, 640 180 S 900 300, 1210 120"/></circle>
+    <!-- scanning beam -->
+    <rect y="0" width="220" height="340" fill="url(#beam)">
+      <animate attributeName="x" values="-240;1200" dur="7s" repeatCount="indefinite"/>
+    </rect>
 
     <g class="float1"><circle cx="210" cy="60" r="170" fill="url(#glowC)"/></g>
     <g class="float2"><circle cx="980" cy="270" r="190" fill="url(#glowP)"/></g>
@@ -55,10 +174,39 @@
       <text x="64" y="58" class="mono" font-size="15" fill="#00D2FF" letter-spacing="3">~/prashant $ whoami<tspan class="blink" fill="#A78BFA">_</tspan></text>
     </g>
     <g class="rise d2">
-      <text x="62" y="140" class="sans" font-size="68" font-weight="800" fill="url(#name)" letter-spacing="1">Prashant Patil</text>
+      <g opacity="0.55" filter="url(#blur6)">
+        <text class="wave sans" x="62.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.00s">P</text>
+        <text class="wave sans" x="110.2" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.14s">r</text>
+        <text class="wave sans" x="138.9" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.28s">a</text>
+        <text class="wave sans" x="179.3" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.42s">s</text>
+        <text class="wave sans" x="219.8" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.56s">h</text>
+        <text class="wave sans" x="264.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.70s">a</text>
+        <text class="wave sans" x="304.4" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.84s">n</text>
+        <text class="wave sans" x="348.7" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.98s">t</text>
+        <text class="wave sans" x="394.6" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.26s">P</text>
+        <text class="wave sans" x="442.8" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.40s">a</text>
+        <text class="wave sans" x="483.2" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.54s">t</text>
+        <text class="wave sans" x="508.1" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.68s">i</text>
+        <text class="wave sans" x="529.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.82s">l</text>
+      </g>
+      <g>
+        <text class="wave sans" x="62.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.00s">P</text>
+        <text class="wave sans" x="110.2" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.14s">r</text>
+        <text class="wave sans" x="138.9" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.28s">a</text>
+        <text class="wave sans" x="179.3" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.42s">s</text>
+        <text class="wave sans" x="219.8" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.56s">h</text>
+        <text class="wave sans" x="264.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.70s">a</text>
+        <text class="wave sans" x="304.4" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.84s">n</text>
+        <text class="wave sans" x="348.7" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.98s">t</text>
+        <text class="wave sans" x="394.6" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.26s">P</text>
+        <text class="wave sans" x="442.8" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.40s">a</text>
+        <text class="wave sans" x="483.2" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.54s">t</text>
+        <text class="wave sans" x="508.1" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.68s">i</text>
+        <text class="wave sans" x="529.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.82s">l</text>
+      </g>
     </g>
     <g class="rise d3">
-      <rect x="64" y="162" width="150" height="4" rx="2" fill="url(#line)"/>
+      <rect x="64" y="162" width="150" height="4" rx="2" fill="url(#line)"><animate attributeName="width" values="90;430;90" dur="4s" repeatCount="indefinite"/></rect>
       <text x="64" y="205" class="sans" font-size="25" font-weight="600" fill="#E2E8F0">Cloud  •  DevOps  •  DevSecOps Engineer</text>
       <text x="64" y="238" class="sans" font-size="17" fill="#94A3B8">Building governed, secure and cost-aware Azure platforms</text>
     </g>
