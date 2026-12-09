@@ -1,0 +1,59 @@
+name: infra
+
+# Copy into .github/workflows/ of your infrastructure repo (as infra.yml).
+
+on:
+  pull_request:
+    paths: ["global/**", "dev/**", "qa/**", "uat/**", "prod/**", "module-*/**"]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *" # nightly drift detection
+
+jobs:
+  dev:
+    if: github.event_name != 'schedule'
+    uses: PrashantPatil240/azure-devsecops-cicd-pipelines/.github/workflows/terraform-reusable.yml@main
+    with:
+      working_directory: dev
+      environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
+    secrets: inherit
+
+  qa:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: dev
+    uses: PrashantPatil240/azure-devsecops-cicd-pipelines/.github/workflows/terraform-reusable.yml@main
+    with:
+      working_directory: qa
+      environment: qa
+      apply: true
+    secrets: inherit
+
+  uat:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: qa
+    uses: PrashantPatil240/azure-devsecops-cicd-pipelines/.github/workflows/terraform-reusable.yml@main
+    with:
+      working_directory: uat
+      environment: uat
+      apply: true
+    secrets: inherit
+
+  prod:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: uat
+    uses: PrashantPatil240/azure-devsecops-cicd-pipelines/.github/workflows/terraform-reusable.yml@main
+    with:
+      working_directory: prod
+      environment: prod # configure required reviewers on this GitHub Environment
+      apply: true
+    secrets: inherit
+
+  drift-prod:
+    if: github.event_name == 'schedule'
+    uses: PrashantPatil240/azure-devsecops-cicd-pipelines/.github/workflows/drift-detection-reusable.yml@main
+    with:
+      working_directory: prod
+      environment: prod
+    secrets: inherit
