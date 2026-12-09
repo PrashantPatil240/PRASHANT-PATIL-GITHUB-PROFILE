@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (git-ignored). Never commit real values.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+contact_emails  = ["finops@example.com"]
+
+workloads = {
+  sales = {
+    owner          = "sales-team"
+    cost_center    = "CC-SALES"
+    monthly_budget = 50
+    role_assignments = [
+      { principal_id = "00000000-0000-0000-0000-0000000000aa", role = "Contributor" },
+      { principal_id = "00000000-0000-0000-0000-0000000000bb", role = "Reader" },
+    ]
+  }
+}

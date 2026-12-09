@@ -1,0 +1,7 @@
+{
+  "checks": [
+    { "name": "web dns", "type": "dns", "host": "localhost" },
+    { "name": "https reachable", "type": "tcp", "host": "example.com", "port": 443 },
+    { "name": "web health", "type": "http", "url": "https://example.com", "expect_status": 200 }
+  ]
+}

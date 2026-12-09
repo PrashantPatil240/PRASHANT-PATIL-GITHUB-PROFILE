@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Never commit real values.
+tenant_id                    = "00000000-0000-0000-0000-000000000000"
+hr_subscription_ids          = ["/subscriptions/00000000-0000-0000-0000-000000000001"] # Rangoli
+recruitment_subscription_ids = ["/subscriptions/00000000-0000-0000-0000-000000000002"] # Recruitment
+sales_subscription_ids = [
+  "/subscriptions/00000000-0000-0000-0000-000000000003", # Sales
+  "/subscriptions/00000000-0000-0000-0000-000000000004", # Ads
+]
