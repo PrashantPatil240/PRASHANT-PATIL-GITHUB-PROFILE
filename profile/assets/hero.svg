@@ -173,37 +173,9 @@
     <g class="rise d1">
       <text x="64" y="58" class="mono" font-size="15" fill="#00D2FF" letter-spacing="3">~/prashant $ whoami<tspan class="blink" fill="#A78BFA">_</tspan></text>
     </g>
-    <g class="rise d2">
-      <g opacity="0.55" filter="url(#blur6)">
-        <text class="wave sans" x="62.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.00s">P</text>
-        <text class="wave sans" x="110.2" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.14s">r</text>
-        <text class="wave sans" x="138.9" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.28s">a</text>
-        <text class="wave sans" x="179.3" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.42s">s</text>
-        <text class="wave sans" x="219.8" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.56s">h</text>
-        <text class="wave sans" x="264.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.70s">a</text>
-        <text class="wave sans" x="304.4" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.84s">n</text>
-        <text class="wave sans" x="348.7" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:0.98s">t</text>
-        <text class="wave sans" x="394.6" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.26s">P</text>
-        <text class="wave sans" x="442.8" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.40s">a</text>
-        <text class="wave sans" x="483.2" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.54s">t</text>
-        <text class="wave sans" x="508.1" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.68s">i</text>
-        <text class="wave sans" x="529.0" y="140" font-size="70" font-weight="800" fill="#00D2FF" style="animation-delay:1.82s">l</text>
-      </g>
-      <g>
-        <text class="wave sans" x="62.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.00s">P</text>
-        <text class="wave sans" x="110.2" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.14s">r</text>
-        <text class="wave sans" x="138.9" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.28s">a</text>
-        <text class="wave sans" x="179.3" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.42s">s</text>
-        <text class="wave sans" x="219.8" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.56s">h</text>
-        <text class="wave sans" x="264.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.70s">a</text>
-        <text class="wave sans" x="304.4" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.84s">n</text>
-        <text class="wave sans" x="348.7" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:0.98s">t</text>
-        <text class="wave sans" x="394.6" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.26s">P</text>
-        <text class="wave sans" x="442.8" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.40s">a</text>
-        <text class="wave sans" x="483.2" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.54s">t</text>
-        <text class="wave sans" x="508.1" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.68s">i</text>
-        <text class="wave sans" x="529.0" y="140" font-size="70" font-weight="800" fill="url(#shimmer)" style="animation-delay:1.82s">l</text>
-      </g>
+    <g>
+      <text x="62" y="140" class="sans" font-size="70" font-weight="800" fill="#00D2FF" opacity="0.45" filter="url(#blur6)" letter-spacing="1">Prashant Patil</text>
+      <text x="62" y="140" class="sans" font-size="70" font-weight="800" fill="url(#name)" letter-spacing="1">Prashant Patil</text>
     </g>
     <g class="rise d3">
       <rect x="64" y="162" width="150" height="4" rx="2" fill="url(#line)"><animate attributeName="width" values="90;430;90" dur="4s" repeatCount="indefinite"/></rect>
