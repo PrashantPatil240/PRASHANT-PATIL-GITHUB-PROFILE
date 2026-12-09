@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E293B,100:00D2FF&height=220&section=header&text=Prashant%20Patil&fontSize=56&fontColor=FFFFFF&fontAlignY=38&desc=Cloud%20Engineer%20%7C%20DevOps%20Engineer%20%7C%20DevSecOps%20Engineer&descSize=20&descAlignY=60&animation=twinkling&font=Outfit" width="100%" alt="Prashant Patil - Cloud, DevOps and DevSecOps Engineer" />
+<!-- Animated Hero (self-hosted SVG) -->
+<img src="assets/hero.svg" width="100%" alt="Prashant Patil - Cloud, DevOps and DevSecOps Engineer" />
 
 <!-- Dual Animated Typing SVGs -->
 <a href="https://github.com/PrashantPatil240">
@@ -31,6 +31,7 @@
 
 <!-- Quick Navigation -->
 <p>
+  <a href="#about-me"><b>About</b></a> •
   <a href="#featured-enterprise-repositories--architecture-projects"><b>Featured Repos</b></a> •
   <a href="#executive-summary--architectural-pillars"><b>Pillars</b></a> •
   <a href="#1-identity-authentication--authorization-entra-id"><b>Entra ID</b></a> •
@@ -43,7 +44,51 @@
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
+
+## About Me
+
+<table width="100%">
+  <tr>
+    <td width="55%" valign="top">
+
+```yaml
+name: Prashant Patil
+roles:
+  - Cloud Engineer
+  - DevOps Engineer
+  - DevSecOps Engineer
+platform: Microsoft Azure
+identity: Entra ID + RBAC
+iac: Terraform
+ci_cd: GitHub Actions
+principles:
+  - least privilege
+  - everything as code
+  - environment isolation
+  - cost visible from day one
+```
+
+</td>
+    <td width="45%" valign="top">
+      <h4>🎯 What I build</h4>
+      <ul>
+        <li>Landing zones with Management Group governance</li>
+        <li>Secure pipelines with scan, cost and drift gates</li>
+        <li>Migration waves from <code>dev</code> to <code>prod</code></li>
+        <li>FinOps and IAM audit automation</li>
+      </ul>
+      <h4>📫 Reach me</h4>
+      <p><a href="mailto:prashantpatil879866@gmail.com">Email</a> • <a href="https://www.linkedin.com/in/prashant-patil-998877406/">LinkedIn</a></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=azure,terraform,githubactions,git,github,python,bash,powershell&theme=dark&perline=8" alt="Skills" />
+</p>
+
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## Featured Enterprise Repositories & Architecture Projects
 
@@ -74,7 +119,7 @@
   </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## Executive Summary & Architectural Pillars
 
@@ -101,7 +146,22 @@
   </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+### How everything fits together
+
+```mermaid
+flowchart LR
+    ID["Entra ID + RBAC"] --> GOV["Management Groups"]
+    GOV --> SUB["Subscriptions: dev / qa / uat / prod"]
+    SUB --> RG["Resource Groups"]
+    TF["Terraform modules"] --> GOV
+    TF --> RG
+    CI["GitHub Actions: validate, scan, cost, apply"] --> TF
+    RG --> FIN["Budgets and cost metering"]
+    FIN --> AUD["Audit scripts and Azure Policy"]
+    AUD -. "feedback" .-> CI
+```
+
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 1. Identity, Authentication & Authorization (Entra ID)
 
@@ -130,7 +190,7 @@ sequenceDiagram
 | **Authentication** | Who are you? | Entra ID tenant, password / OTP, token |
 | **Authorization** | What can you do, and where? | RBAC role assignment at MG / Subscription / RG scope |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 2. Azure Governance & Management Group Hierarchy
 
@@ -159,7 +219,7 @@ graph TD
 - [x] Resource Groups are the lifecycle and cost-metering unit.
 - [x] Everything above the Resource Group is created by Terraform, never by hand.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 3. FinOps Cost Metering & Environment Isolation
 
@@ -186,7 +246,7 @@ flowchart LR
 - [x] Free-tier / threshold tracking per subscription
 - [x] Automated Policy compliance audit (see repo 4)
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 4. Environment Promotion & DevSecOps Pipeline
 
@@ -214,7 +274,7 @@ flowchart LR
 
 Implemented in [azure-devsecops-cicd-pipelines](https://github.com/PrashantPatil240/azure-devsecops-cicd-pipelines).
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 5. Cloud Migration Approach
 
@@ -237,7 +297,7 @@ flowchart TD
 
 Implemented in [azure-cloud-migration-blueprint](https://github.com/PrashantPatil240/azure-cloud-migration-blueprint).
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:A78BFA&height=3&section=header" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## Toolchain & Live GitHub Stats
 
@@ -264,6 +324,26 @@ Implemented in [azure-cloud-migration-blueprint](https://github.com/PrashantPati
 <br/>
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=PrashantPatil240&theme=tokyo-night&bg_color=0A1120&hide_border=true" width="95%" alt="Activity Graph" />
+
+<br/>
+
+
+### 🐍 Contribution Snake
+
+<img src="https://raw.githubusercontent.com/PrashantPatil240/PrashantPatil240/output/github-snake-dark.svg" width="95%" alt="Contribution snake animation" />
+
+<br/>
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+### 🤝 Let's Connect
+
+<a href="mailto:prashantpatil879866@gmail.com"><img src="https://img.shields.io/badge/Hire%20me%20for-Azure%20%2B%20DevSecOps-00D2FF?style=for-the-badge&labelColor=0A1120" alt="Hire me" /></a>
+<a href="https://www.linkedin.com/in/prashant-patil-998877406/"><img src="https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+
+<br/>
+
+<sub>If something here helped you, a ⭐ on the repos means a lot.</sub>
 
 <br/>
 
